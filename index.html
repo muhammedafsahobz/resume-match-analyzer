@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Match Analyzer — see how well your resume fits a job</title>
+  <meta name="description" content="Free, private, open-source tool that compares your resume with a job description and shows your match score, matched and missing skills, and tips. Everything runs in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2242%22 fill=%22none%22 stroke=%22%235b5bf0%22 stroke-width=%2212%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2214%22 fill=%22%239b5cf6%22/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◎</span>
+      <span>Resume Match <b>Analyzer</b></span>
+    </div>
+    <div class="topbar-actions">
+      <button id="themeToggle" class="ghost" type="button" aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="ghost" id="repoLink" href="#" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>How well does your resume match the job?</h1>
+      <p>Paste or upload your resume and the job description. Get a match score, the skills you already show, the ones you're missing, and clear tips — <strong>100% in your browser, nothing is uploaded.</strong></p>
+    </section>
+
+    <section class="inputs">
+      <div class="card">
+        <div class="card-head">
+          <h2><span class="step">1</span> Your resume</h2>
+          <label class="file-btn">
+            Upload PDF / DOCX / TXT
+            <input id="resumeFile" type="file" accept=".pdf,.docx,.txt,.md" hidden />
+          </label>
+        </div>
+        <textarea id="resumeText" placeholder="Paste your resume text here…" spellcheck="false"></textarea>
+        <div class="meta"><span id="resumeCount">0 words</span><span id="resumeStatus"></span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2><span class="step">2</span> Job description</h2>
+          <button id="sampleBtn" class="link" type="button">Try a sample</button>
+        </div>
+        <textarea id="jobText" placeholder="Paste the full job description here…" spellcheck="false"></textarea>
+        <div class="meta"><span id="jobCount">0 words</span></div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="analyzeBtn" class="primary" type="button">Analyze match</button>
+      <button id="clearBtn" class="ghost" type="button">Clear</button>
+    </div>
+
+    <section id="results" class="results" hidden>
+      <div class="card score-card">
+        <div class="ring" id="ring" style="--p:0">
+          <div class="ring-inner">
+            <span id="scoreValue">0</span><small>%</small>
+          </div>
+        </div>
+        <div class="score-text">
+          <h2 id="scoreLabel">—</h2>
+          <p id="scoreSummary"></p>
+          <div class="bars">
+            <div class="bar-row"><span>Skills match</span><div class="bar"><i id="barSkills"></i></div><b id="valSkills">0%</b></div>
+            <div class="bar-row"><span>Keyword coverage</span><div class="bar"><i id="barKeywords"></i></div><b id="valKeywords">0%</b></div>
+            <div class="bar-row"><span>Text similarity</span><div class="bar"><i id="barSim"></i></div><b id="valSim">0%</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>✅ Skills you already show <span class="count" id="matchedCount"></span></h3>
+          <div class="chips" id="matchedSkills"></div>
+        </div>
+        <div class="card">
+          <h3>⚠️ Skills missing from your resume <span class="count" id="missingCount"></span></h3>
+          <div class="chips" id="missingSkills"></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>🔑 Top job keywords</h3>
+          <p class="hint">Words the job description repeats most. Green = found in your resume.</p>
+          <div class="chips" id="keywords"></div>
+        </div>
+        <div class="card">
+          <h3>📋 Resume checks</h3>
+          <ul class="checks" id="checks"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>💡 Tips to improve your match</h3>
+        <ol class="tips" id="tips"></ol>
+        <div class="actions left">
+          <button id="copyBtn" class="ghost" type="button">Copy report as Markdown</button>
+          <span id="copyStatus" class="hint"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Open source under the MIT License · Your text never leaves this page.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="skills.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
